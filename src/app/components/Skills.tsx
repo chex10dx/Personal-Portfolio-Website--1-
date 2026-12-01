@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { caseStudySkills } from '../data/skillRelations';
 import { skillCategories, type Proficiency } from '../data/techStack';
@@ -23,7 +23,7 @@ export function Skills() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-6 md:px-12">
-        <motion.header
+        <m.header
           initial={reducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -33,7 +33,7 @@ export function Skills() {
           <p className="mb-4 text-sm tracking-wider text-brand-purple uppercase md:text-base">{copy.eyebrow}</p>
           <h2 id="stack-title" className="mb-5 text-4xl text-foreground md:text-5xl lg:text-6xl">{copy.title}</h2>
           <p className="mx-auto max-w-3xl text-lg text-muted-foreground md:text-xl">{copy.description}</p>
-        </motion.header>
+        </m.header>
 
         <TechStackNetwork />
 

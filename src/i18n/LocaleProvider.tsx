@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { loadMessages, type Messages } from './catalogs';
-import { configuredOrigin, pageMetadata } from './metadata';
+import { configuredOrigin, portfolioMetadata } from './metadata';
 import { defaultLocale, directionOf, localePath, pathLocale, preferredLocale, rememberLocale, type Locale } from './routing';
 
 type ReadingPosition = { hash: string; offset: number };
@@ -52,18 +52,24 @@ function restorePosition({ hash, offset }: ReadingPosition) {
 function synchronizeMetadata({ locale, messages }: LocalizedPage) {
   document.documentElement.lang = locale;
   document.documentElement.dir = directionOf(locale);
-  document.title = messages.seo.title;
+  const { title, tags, structuredData } = portfolioMetadata(locale, messages, configuredOrigin() || location.origin);
+  document.title = title;
   const previous = document.head.querySelectorAll('[data-portfolio-seo]');
   previous.forEach((node) => node.remove());
 
-  const tags = document.createDocumentFragment();
-  for (const attributes of pageMetadata(locale, messages, configuredOrigin() || location.origin)) {
+  const fragment = document.createDocumentFragment();
+  for (const attributes of tags) {
     const tag = document.createElement('rel' in attributes ? 'link' : 'meta');
     tag.dataset.portfolioSeo = '';
     for (const [key, value] of Object.entries(attributes)) tag.setAttribute(key, value);
-    tags.append(tag);
+    fragment.append(tag);
   }
-  document.head.append(tags);
+  const jsonLd = document.createElement('script');
+  jsonLd.type = 'application/ld+json';
+  jsonLd.dataset.portfolioSeo = '';
+  jsonLd.textContent = JSON.stringify(structuredData);
+  fragment.append(jsonLd);
+  document.head.append(fragment);
 }
 
 export function initialBrowserLocale() {

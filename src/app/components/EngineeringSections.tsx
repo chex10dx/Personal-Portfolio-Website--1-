@@ -4,7 +4,7 @@ import {
   Bot, Braces, Database, FileCheck2, GitPullRequest, Layers3, Network, Route,
   Search, ShieldCheck, Sparkles, Users, Workflow, type LucideIcon,
 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { PortfolioSection } from './PortfolioSection';
 
 type Capability = { title: string; description: string };
@@ -21,7 +21,7 @@ function CapabilityGrid({ items, icons }: { items: Capability[]; icons: LucideIc
       {items.map(({ title, description }, index) => {
         const Icon = icons[index];
         return (
-          <motion.li
+          <m.li
             key={index}
             initial={reduced ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -34,7 +34,7 @@ function CapabilityGrid({ items, icons }: { items: Capability[]; icons: LucideIc
             </div>
             <h3 className="text-lg font-semibold text-foreground">{title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
-          </motion.li>
+          </m.li>
         );
       })}
     </ul>

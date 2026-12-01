@@ -1,8 +1,9 @@
 {
   "seo": {
-    "title": "Tariq Yasser | Senior .NET Software Engineer",
-    "description": "Tariq Yasser develops enterprise and financial software with C#, ASP.NET Core, ABP Framework, and microservices. Focused on distributed systems, software architecture, and hands-on technical leadership.",
-    "social": "Enterprise .NET engineering, financial remittance and ERP case studies, distributed systems, and technical leadership."
+    "title": "Tariq Yasser | Senior .NET Engineer & Technical Leadership",
+    "description": "Tariq Yasser is a senior .NET engineer focused on technical leadership, ABP Framework, and distributed architecture for enterprise ERP and financial systems.",
+    "social": "Enterprise .NET engineering, financial remittance and ERP case studies, distributed systems, and technical leadership.",
+    "imageAlt": "Tariq Yasser, senior .NET engineer, with his portrait and portfolio domain."
   },
   "common": {
     "name": "Tariq Yasser",
@@ -46,7 +47,7 @@
     "paragraphs": [
       "I specialize in enterprise applications built with C# and ASP.NET Core. My work includes a financial remittance and payment platform with more than 30 communicating services and an enterprise ERP built with the ABP Framework.",
       "I develop APIs and domain workflows, investigate backend and database issues, and contribute to architectural decisions about service communication, data access, and maintainability.",
-      "I work with stakeholders to understand the business rules behind a change and with developers to review, test, and troubleshoot it. I also use AI coding agents to analyze user stories and plan changes for human review."
+      "I clarify requirements with stakeholders, review code, and mentor junior developers through implementation and troubleshooting. I use AI coding agents to plan changes for human review. I’m open to remote engineering roles and senior .NET or technical leadership opportunities in the GCC, including Dubai and Abu Dhabi in the UAE, Doha in Qatar, and Saudi Arabia."
     ],
     "cards": [
       {

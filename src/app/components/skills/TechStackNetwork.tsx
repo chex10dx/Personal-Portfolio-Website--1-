@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Hand, Minus, Plus, RotateCcw } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { useCallback, useId, useMemo, useRef, useState } from 'react';
 import { useLocale } from '../../../i18n/LocaleProvider';
 import { categoriesBySkill, relatedSkills } from '../../data/skillRelations';
@@ -53,7 +53,7 @@ export function TechStackNetwork() {
   }
 
   return (
-    <motion.div
+    <m.div
       role="region"
       data-portfolio-interactive
       aria-label={graph.title}
@@ -173,6 +173,6 @@ export function TechStackNetwork() {
           </p>
         )}
       </div>
-    </motion.div>
+    </m.div>
   );
 }

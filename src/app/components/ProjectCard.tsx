@@ -1,6 +1,6 @@
 import { useLocale } from '../../i18n/LocaleProvider';
 import { usePortfolioReducedMotion } from '../usePortfolioMotion';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import type { CaseStudy } from '../data/caseStudies';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
@@ -23,7 +23,7 @@ export function ProjectCard({ project }: { project: CaseStudy }) {
   ];
 
   return (
-    <motion.article
+    <m.article
       id={project.id}
       aria-labelledby={`${project.id}-title`}
       initial={reduced ? false : { opacity: 0, y: 16 }}
@@ -62,6 +62,6 @@ export function ProjectCard({ project }: { project: CaseStudy }) {
           ))}
         </dl>
       </details>
-    </motion.article>
+    </m.article>
   );
 }

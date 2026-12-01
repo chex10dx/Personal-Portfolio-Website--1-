@@ -1,5 +1,5 @@
 import { useLocale } from '../../i18n/LocaleProvider';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { useInView } from 'motion/react';
 import { useRef } from 'react';
 import { Code2, Zap, Users } from 'lucide-react';
@@ -20,33 +20,33 @@ export function About() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
           <div className="text-center mb-16">
-            <motion.span
+            <m.span
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.2, duration: 0.6 }}
               className="inline-block text-brand-purple mb-4 text-sm md:text-base tracking-wider uppercase"
             >
               {copy.eyebrow}
-            </motion.span>
-            <motion.h2
+            </m.span>
+            <m.h2
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3, duration: 0.6 }}
               className="text-4xl md:text-5xl lg:text-6xl text-foreground mb-6"
             >
               {copy.title}
-            </motion.h2>
+            </m.h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: direction === 'rtl' ? 50 : -50 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: 0.4, duration: 0.8 }}
@@ -55,9 +55,9 @@ export function About() {
               {copy.paragraphs.map((paragraph, index) => (
                 <p key={index} className="text-lg leading-relaxed text-subtle-foreground md:text-xl">{paragraph}</p>
               ))}
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: direction === 'rtl' ? -50 : 50 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: 0.6, duration: 0.8 }}
@@ -66,7 +66,7 @@ export function About() {
               {copy.cards.map((highlight, index) => {
                 const Icon = icons[index];
                 return (
-                  <motion.div
+                  <m.div
                     key={index}
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -82,12 +82,12 @@ export function About() {
                         <p className="text-muted-foreground">{highlight.description}</p>
                       </div>
                     </div>
-                  </motion.div>
+                  </m.div>
                 );
               })}
-            </motion.div>
+            </m.div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

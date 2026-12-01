@@ -1,5 +1,5 @@
 import { Navbar } from './components/Navbar';
-import { MotionConfig } from 'motion/react';
+import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 import { useEffect } from 'react';
 import { Hero } from './components/Hero';
 import { FloatingProfile } from './components/FloatingProfile';
@@ -21,26 +21,28 @@ export default function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen overflow-x-clip bg-background text-foreground">
-        <Navbar isDark={theme === 'dark'} onToggleTheme={toggleTheme} />
-        <FloatingProfile />
-        <main>
-          <Hero />
-          <About />
-          <Skills />
-          <EngineeringArchitecture />
-          <Projects />
-          <EngineeringLeadership />
-          <EngineeringDelivery />
-          <DevOpsReliability />
-          <AssistedEngineering />
-          <Experience />
-          <EngineeringPrinciples />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-    </MotionConfig>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen overflow-x-clip bg-background text-foreground">
+          <Navbar isDark={theme === 'dark'} onToggleTheme={toggleTheme} />
+          <FloatingProfile />
+          <main>
+            <Hero />
+            <About />
+            <Skills />
+            <EngineeringArchitecture />
+            <Projects />
+            <EngineeringLeadership />
+            <EngineeringDelivery />
+            <DevOpsReliability />
+            <AssistedEngineering />
+            <Experience />
+            <EngineeringPrinciples />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

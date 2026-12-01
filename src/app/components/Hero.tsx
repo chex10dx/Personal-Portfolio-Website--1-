@@ -1,6 +1,6 @@
 import { useLocale } from '../../i18n/LocaleProvider';
 import { usePortfolioReducedMotion } from '../usePortfolioMotion';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { ChevronDown, Download } from 'lucide-react';
 import { portfolioLinks } from '../data/career';
 
@@ -14,6 +14,7 @@ export function Hero() {
   return (
     <section
       id="home"
+      aria-labelledby="home-title"
       className="relative min-h-screen overflow-hidden bg-[image:var(--hero-background)]"
     >
       <div className="absolute inset-0 overflow-hidden">
@@ -25,7 +26,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-[linear-gradient(var(--hero-grid-line)_1px,transparent_1px),linear-gradient(90deg,var(--hero-grid-line)_1px,transparent_1px)] bg-[size:88px_88px] opacity-35 dark:opacity-[0.16]" />
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 pb-20 pt-[22rem] md:px-12 md:pt-[24rem] lg:pt-32">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, ease: 'easeOut' }}
@@ -34,7 +35,7 @@ export function Hero() {
           <div className="hidden lg:block" />
 
           <div className="text-center lg:text-start">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.15, duration: 0.5 }}
@@ -44,9 +45,10 @@ export function Hero() {
               <span className="text-xs font-semibold uppercase tracking-[0.13em] text-brand-cyan sm:text-sm dark:text-cyan-100/80">
                 {copy.role}
               </span>
-            </motion.div>
+            </m.div>
 
-            <motion.h1
+            <m.h1
+              id="home-title"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.8 }}
@@ -56,18 +58,18 @@ export function Hero() {
               <span className="mt-2 block bg-gradient-to-r from-brand-cyan via-brand-purple to-brand-blue dark:from-cyan-200 dark:via-violet-200 dark:to-blue-300 bg-clip-text text-transparent">
                 {copy.gradient}
               </span>
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.38, duration: 0.8 }}
               className="mx-auto mb-8 max-w-3xl text-base leading-relaxed text-subtle-foreground md:text-lg lg:mx-0"
             >
               {introStart}<span className="font-semibold text-foreground">{messages.common.name}</span>{introEnd}
-            </motion.p>
+            </m.p>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.8 }}
@@ -84,9 +86,9 @@ export function Hero() {
                 <Download size={16} aria-hidden="true" /> {messages.common.download}
               </a>
               <a href="#contact" className={secondaryAction}>{copy.contact}</a>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.64, duration: 0.8 }}
@@ -101,23 +103,23 @@ export function Hero() {
               <div className="rounded-3xl border border-glass-line/8 bg-glass p-5 backdrop-blur-xl">
                 <p className="text-sm font-semibold text-foreground">{copy.highlights[2]}</p>
               </div>
-            </motion.div>
-            <motion.div
+            </m.div>
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.85, duration: 0.8 }}
               className="flex flex-col items-center gap-3 lg:items-start"
             >
               <span className="text-sm uppercase tracking-[0.28em] text-muted-foreground">{copy.scroll}</span>
-              <motion.div
+              <m.div
                 animate={reduced ? { y: 0 } : { y: [0, 8, 0] }}
                 transition={reduced ? { duration: 0 } : { repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
               >
                 <ChevronDown className="h-6 w-6 text-brand-cyan dark:text-cyan-300" />
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

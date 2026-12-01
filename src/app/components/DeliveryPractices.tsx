@@ -2,7 +2,7 @@ import { useLocale } from '../../i18n/LocaleProvider';
 import { usePortfolioReducedMotion } from '../usePortfolioMotion';
 import { useState } from 'react';
 import { Activity, ArrowRight, Boxes, Braces, ClipboardCheck, FlaskConical, PackageCheck } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { PortfolioSection } from './PortfolioSection';
 
 const pipelineIcons = [Braces, Boxes, FlaskConical, ClipboardCheck, PackageCheck, Activity];
@@ -53,7 +53,7 @@ export function DevOpsReliability() {
           {copy.stages.map((label, index) => {
             const Icon = pipelineIcons[index];
             return (
-              <motion.li
+              <m.li
                 key={index}
                 initial={reduced ? false : { opacity: 0.5, y: 6 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -64,7 +64,7 @@ export function DevOpsReliability() {
                 <Icon size={17} aria-hidden="true" className="shrink-0 text-brand-cyan" />
                 <span>{label}</span>
                 {index < copy.stages.length - 1 && <ArrowRight size={13} aria-hidden="true" className="mirror-in-rtl ms-auto shrink-0 text-brand-purple/65" />}
-              </motion.li>
+              </m.li>
             );
           })}
         </ol>

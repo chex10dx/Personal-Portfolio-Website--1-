@@ -1,5 +1,5 @@
 import { Briefcase } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { career, formatCareerMonth } from '../data/career';
 import { usePortfolioReducedMotion } from '../usePortfolioMotion';
@@ -17,7 +17,7 @@ export function Experience() {
           const { role, company, summary, contributions } = copy.jobs[id];
           const period = `${formatCareerMonth(start, locale)} – ${end ? formatCareerMonth(end, locale) : copy.present}`;
           return (
-            <motion.li
+            <m.li
               key={id}
               initial={reduced ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -41,7 +41,7 @@ export function Experience() {
                   {contributions.map((item, index) => <li key={index}>{item}</li>)}
                 </ul>
               </div>
-            </motion.li>
+            </m.li>
           );
         })}
       </ol>

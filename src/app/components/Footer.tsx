@@ -1,5 +1,5 @@
 import { useLocale } from '../../i18n/LocaleProvider';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { Heart } from 'lucide-react';
 
 export function Footer() {
@@ -13,7 +13,7 @@ export function Footer() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -21,9 +21,9 @@ export function Footer() {
           className="text-center"
         >
           <div className="mb-6">
-            <h3 className="text-3xl md:text-4xl bg-gradient-to-r from-brand-purple to-brand-blue bg-clip-text text-transparent mb-2">
+            <p className="text-3xl md:text-4xl bg-gradient-to-r from-brand-purple to-brand-blue bg-clip-text text-transparent mb-2">
               {messages.common.name}
-            </h3>
+            </p>
             <p className="text-muted-foreground">{messages.common.role}</p>
           </div>
 
@@ -32,7 +32,7 @@ export function Footer() {
             <Heart aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-purple fill-brand-purple" />
             <span>{messages.footer.credit.replace('{name}', messages.common.name)}</span>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </footer>
   );

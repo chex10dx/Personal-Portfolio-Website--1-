@@ -1,8 +1,10 @@
-import { motion, useMotionTemplate, useScroll, useSpring, useTransform } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { m, useMotionTemplate, useScroll, useSpring, useTransform } from 'motion/react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import profileImage from '../../assets/TareqPic.png';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { usePortfolioReducedMotion } from '../usePortfolioMotion';
+
+const useViewportLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 function getProfileMetrics(viewportWidth: number, viewportHeight: number) {
   const isDesktop = viewportWidth >= 1024;
@@ -30,7 +32,7 @@ export function FloatingProfile() {
   const { direction, messages } = useLocale();
   const inline = direction === 'rtl' ? -1 : 1;
 
-  useEffect(() => {
+  useViewportLayoutEffect(() => {
     const updateViewport = () => {
       setViewport({
         width: window.innerWidth,
@@ -64,8 +66,7 @@ export function FloatingProfile() {
   const shadow = useMotionTemplate`0 0 ${shadowBlur}px ${shadowSpread}px rgba(99, 102, 241, 0.32)`;
 
   return (
-    <motion.div
-      aria-hidden="true"
+    <m.div
       data-portfolio-profile
       className="pointer-events-none fixed start-0 top-0 z-[60]"
       style={{
@@ -75,29 +76,29 @@ export function FloatingProfile() {
         height: size,
       }}
     >
-      <motion.div
+      <m.div
         className="relative h-full w-full rounded-full"
         style={{
           boxShadow: shadow,
         }}
       >
-        <motion.div
+        <m.div
           className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 via-blue-500 to-cyan-400 blur-3xl"
           style={{ opacity: glowOpacity }}
         />
-        <motion.div
+        <m.div
           className="absolute inset-0 rounded-full bg-[linear-gradient(135deg,rgba(139,92,246,0.95),rgba(59,130,246,0.9),rgba(34,211,238,0.88))] p-[2px] animate-spin-slow"
           style={{ opacity: ringOpacity }}
         >
           <div className="h-full w-full rounded-full bg-background" />
-        </motion.div>
-        <motion.div
+        </m.div>
+        <m.div
           className="absolute overflow-hidden rounded-full border border-glass-line/10 bg-section"
           style={{ inset: imageInset }}
         >
-          <img src={profileImage} alt={messages.common.name} className="h-full w-full object-cover" />
-        </motion.div>
-      </motion.div>
-    </motion.div>
+          <img src={profileImage} alt={messages.common.name} width={400} height={400} {...{ fetchpriority: 'high' }} className="h-full w-full object-cover" />
+        </m.div>
+      </m.div>
+    </m.div>
   );
 }

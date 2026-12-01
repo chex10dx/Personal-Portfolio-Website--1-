@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { m, AnimatePresence } from 'motion/react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { directionOf, localePath, locales } from '../../i18n/routing';
@@ -27,7 +27,7 @@ export function Navbar({ isDark, onToggleTheme }: { isDark: boolean; onToggleThe
   }, []);
 
   return (
-    <motion.nav
+    <m.nav
       aria-label={copy.label}
       data-portfolio-nav
       initial={{ y: -100 }}
@@ -100,7 +100,7 @@ export function Navbar({ isDark, onToggleTheme }: { isDark: boolean; onToggleThe
       </div>
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
+          <m.div
             id="mobile-navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
@@ -120,9 +120,9 @@ export function Navbar({ isDark, onToggleTheme }: { isDark: boolean; onToggleThe
                 </a>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </m.nav>
   );
 }
